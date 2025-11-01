@@ -1,0 +1,27 @@
+ethereum_rpc = "https://rpc.hoodi.ethpandaops.io"
+drosera_rpc = "https://relay.hoodi.drosera.io"
+eth_chain_id = 560048
+drosera_address = "0x91cB447BaFc6e0EA0F4Fe056F5a9b1F14bb06e5D"
+
+[traps]
+[traps.gas_price_mismatch_monitor]
+# Path to your compiled contract's ABI and bytecode
+path = "out/GasPriceMismatchTrap.sol/GasPriceMismatchTrap.json"
+# Your Response Contract Address
+response_contract = "0xBB2a57ec842ea9441d77Ba8757a3B9f840b35823"
+# The function signature in the Response contract
+response_function = "handleMismatch(bytes)"
+# How many historical samples to provide to shouldRespond()
+block_sample_size = 3
+cooldown_period_blocks = 12
+min_number_of_operators = 1
+max_number_of_operators = 3
+max_gas_limit = 800000
+max_gas_price = 100000000000  # 100 gwei
+priority = "medium"
+execution_timeout = 30
+private_trap = true
+# Your Operator EOA Address
+whitelist = ["0xdA205e23e86721f93e1191749ac4D88489C9c3E8"]
+# Your Trap Contract Address
+address = "0x743A217e7742339faFA7aa309AbF1C315a4E1921"
